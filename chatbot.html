@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ChatBot</title>
+  </head>
+  <body>
+    
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    <script type="text/babel">
+
+    function ChatInput() {
+        return(<div>
+            <input placeholder="Send a message to Chat Bot" size="30"/>
+            <button>Send</button>
+        </div>)
+    }
+
+    function ChatMessages(props)  {
+        const {message , sender} =props;
+        if(sender === "robot"){
+            return(
+            <div>
+                <img src="robot.png" width="50"></img>
+                {message}
+            </div>)
+        }
+        else{
+        return (
+            <div>
+            {message}
+            <img src="user.png" width="50"></img>
+            </div>
+        )}
+    }
+     function App(){
+            return (<>
+                <ChatInput></ChatInput>
+
+                <ChatMessages message ="Hello Chat" sender="user"/>
+                <ChatMessages message ="Hello How Can I help you" sender="robot"/>
+            </>)
+     }
+     
+       
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
